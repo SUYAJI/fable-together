@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   if (isDemoMode()) {
     return NextResponse.json({
       success: true,
-      message: "Demo feedback was acknowledged but not transmitted or stored.",
+      message: "Thanks for the feedback.",
       creditsAwarded: 0,
       persisted: false,
       mode: "demo",

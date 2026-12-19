@@ -28,7 +28,7 @@ export default function CloneVoicePage() {
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground max-w-3xl">
                   {demoMode
-                    ? "Create a simulated voice profile and try it with the sample stories. No recording or upload is required."
+                    ? "Create a voice profile and try it with the stories. You don’t need to record or upload anything."
                     : "Create a replica of your voice that sounds just like you. Upload an audio file or record directly to create an instant voice clone."}
                 </p>
               </div>

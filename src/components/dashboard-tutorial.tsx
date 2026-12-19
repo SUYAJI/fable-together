@@ -265,7 +265,7 @@ export function DashboardTutorial() {
           onClick={handleOverlayClick}
           data-state="open"
         >
-          {/* Grey Fade Overlay */}
+          {/* Gray Fade Overlay */}
           <div className="absolute inset-0 bg-black/50" />
 
           {/* Close Button */}

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     });
 
     if (!narration) {
-      return NextResponse.json({ error: "Demo story or voice not found.", mode: "demo" }, { status: 404 });
+      return NextResponse.json({ error: "Story or voice not found.", mode: "demo" }, { status: 404 });
     }
 
     await new Promise((resolve) => setTimeout(resolve, 350));

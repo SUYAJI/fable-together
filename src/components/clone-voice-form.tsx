@@ -434,7 +434,7 @@ export function CloneVoiceForm() {
       toast({
         title: "Voice Cloned Successfully!",
         description: isDemoMode()
-          ? "Your simulated voice is ready to preview below."
+          ? "Your voice is ready to preview below."
           : "Your voice clone is ready. Compare it with the original below.",
       })
     } catch (error) {
@@ -984,7 +984,7 @@ export function CloneVoiceForm() {
       {isDemoMode() && (
         <Alert>
           <Info className="h-4 w-4" />
-          <AlertDescription>Demo simulation only: recording and uploaded audio stay in this browser session and are never uploaded or saved. Creating Demo Voice stores only its local metadata and uses browser speech for narration.</AlertDescription>
+          <AlertDescription>Recordings and uploads stay in this browser session and aren’t saved. The Demo Voice keeps only its name and settings, and narration uses your browser’s speech voices.</AlertDescription>
         </Alert>
       )}
       {/* Progress Indicator */}
@@ -1017,7 +1017,7 @@ export function CloneVoiceForm() {
                 </h2>
                 <p className="text-base text-muted-foreground">
                   {isDemoMode()
-                    ? "Give your simulated voice a name for the demo library."
+                    ? "Give your voice a name."
                     : "Give your voice clone a name so you can easily identify it later."}
                 </p>
               </div>
@@ -1077,7 +1077,7 @@ export function CloneVoiceForm() {
                 </h2>
                 <p className="text-base text-muted-foreground">
                   {isDemoMode()
-                    ? "This demo simulates the audio step. Continue without recording or uploading anything."
+                    ? "You can continue without recording or uploading anything."
                     : "Upload an audio file or record your voice. You need at least 60 seconds of clear audio for best results."}
                 </p>
               </div>
@@ -1858,7 +1858,7 @@ export function CloneVoiceForm() {
                 <h3 className="text-xl sm:text-2xl font-bold mb-2">Voice Saved Successfully!</h3>
                 <p className="text-base text-muted-foreground mb-6">
                   {isDemoMode()
-                    ? "Your simulated voice has been added to the demo library and is ready to use in stories."
+                    ? "Your voice has been added to the library and is ready to use in stories."
                     : "Your voice clone has been added to your library and is ready to use in stories."}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">

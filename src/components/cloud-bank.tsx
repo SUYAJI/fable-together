@@ -1,7 +1,7 @@
 /**
  * Soft cloud edge where a night band meets the page (sizing in globals.css).
  * Ellipses extend past the sides and bottom, so after blurring only the top edge is soft
- * and the bottom meets the page colour exactly.
+ * and the bottom meets the page color exactly.
  */
 const backRow = [
   [60, 120, 210, 52],

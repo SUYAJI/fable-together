@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   if (isDemoMode()) {
     return NextResponse.json({
       success: true,
-      message: "Demo invitation was not sent.",
+      message: "Invitations are turned off in this version.",
       persisted: false,
       mode: "demo",
     })

@@ -41,7 +41,7 @@ export function getVoiceBorderGradient(voiceName: string): string {
     hash = voiceName.charCodeAt(i) + ((hash << 5) - hash)
   }
 
-  // Generate subtle black/white/grey border gradient palettes
+  // Generate subtle black/white/gray border gradient palettes
   const borderPalettes = [
     "from-gray-300/50 via-gray-400/50 to-gray-500/50",
     "from-gray-200/50 via-gray-300/50 to-gray-400/50",

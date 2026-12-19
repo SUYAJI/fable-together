@@ -4,8 +4,8 @@ import type { SimpleQuest } from "@/lib/simple-quests"
 export const DEMO_QUEST_CARDS: SimpleQuest[] = [
   {
     id: "story_opened",
-    title: "Open sample story",
-    description: "Explore a story from the demo library.",
+    title: "Open a story",
+    description: "Open any story from the library.",
     icon: BookOpen,
     route: "/stories",
     actionText: "Open Stories",
@@ -32,7 +32,7 @@ export const DEMO_QUEST_CARDS: SimpleQuest[] = [
   {
     id: "demo_voice_created",
     title: "Create Demo Voice",
-    description: "Create a simulated voice for the story library.",
+    description: "Add a voice to the story library.",
     icon: Sparkles,
     route: "/voices/clone",
     actionText: "Create Demo Voice",

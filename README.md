@@ -1,35 +1,22 @@
 # Fable Together
 
-Fable Together was designed around personalized storytelling, selectable narration voices, story discovery, and family-oriented voice experiences.
+Fable Together is a storytelling app for families. You read and listen to bedtime stories, pick who narrates them (including a cloned voice of someone in the family), and switch the language a story is told in. I designed it and built the full-stack MVP for the founding team with Next.js, React, TypeScript, Supabase, and ElevenLabs.
 
-## Interactive Demo
+[Live demo](https://fable-together.vercel.app/)
 
-This repository contains a self-contained reconstruction of the original product experience for portfolio use. Accounts and activity are fictional, voice cloning is simulated, narration uses browser speech, and translations are stored with the sample stories. Credits, quests, notifications, and community activity are demonstration state saved in the browser.
+The live version runs entirely in the browser. Narration uses your browser's speech voices, voice cloning walks through the steps without recording anything, and translations come with each story. Your profile, credits, quests, and notifications are saved in your browser, and Settings has a reset.
 
-## Running Locally
+## Running it
 
-Install the dependencies and start the development server:
-
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Demo Mode is the default and does not require API credentials.
+Then open [localhost:3000](http://localhost:3000). It runs in demo mode by default, so no API keys are needed. The full version, with Supabase for accounts and data and ElevenLabs for narration and voice cloning, switches on when the keys in `.env.example` are set in `.env.local` and `NEXT_PUBLIC_DEMO_MODE` is `false`. The database setup is in `migrations/`.
 
-## Verification
-
-```bash
+```sh
 npm run test:demo
-npx tsc --noEmit
 npm run lint
 npm run build
 ```
-
-## Technical Overview
-
-The showcase uses Next.js, React, and TypeScript. Its interactive state is stored locally in the browser, narration uses the Web Speech API, and story, voice, translation, and activity data come from bundled fixtures.
-
-## Provenance
-
-This is a sanitized reconstruction of the original private Fable Together project. It preserves the product's page and component structure while replacing production services with local demo behavior.

@@ -11,7 +11,7 @@ export function HomePageStructuredData() {
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Web Browser",
     description:
-      "An interactive reconstruction of Fable Together featuring personalized stories, selectable narration voices, and stored translations.",
+      "A family storytelling app with personalized stories, narration voices, and translations.",
     featureList: [
       "Story discovery",
       "Selectable narration voices",

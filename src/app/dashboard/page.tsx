@@ -41,7 +41,7 @@ const steps = [
   },
   {
     title: "Choose a voice",
-    description: "Choose a browser narrator or try the simulated family voice workflow.",
+    description: "Choose a browser narrator or try adding a family voice.",
     href: "/voices",
     icon: Mic,
   },
@@ -93,7 +93,7 @@ export default function DashboardPage() {
         })
       }
     } catch (error: unknown) {
-      // User cancelled or error occurred - don't show error if user just cancelled
+      // User canceled or error occurred - don't show error if user just canceled
       if (error instanceof Error && error.name !== 'AbortError') {
         try {
           // Fallback to clipboard if share failed

@@ -183,7 +183,7 @@ export async function GET() {
 
     /**
      * Helper function to generate expanded descriptions
-     * Creates a comprehensive description from voice metadata
+     * Builds a description from voice metadata
      */
     const generateExpandedDescription = (voice: ElevenLabsVoice): string => {
       const accent = voice.labels?.accent || 'American';

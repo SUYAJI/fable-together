@@ -266,7 +266,7 @@ function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean }) {
               </div>
               <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
                 {isDemoMode()
-                  ? "Copy a link to this interactive reconstruction."
+                  ? "Copy a link to Fable Together."
                   : "Share Fable Together with friends and family."}
               </p>
               <Button

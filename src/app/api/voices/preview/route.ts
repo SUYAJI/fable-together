@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     const { voiceId, text, language = "en" } = await request.json();
     const voice = await demoVoiceRepository.getById(voiceId);
     if (!voice || !text) {
-      return NextResponse.json({ error: "A demo voice and preview text are required.", mode: "demo" }, { status: 400 });
+      return NextResponse.json({ error: "A voice and preview text are required.", mode: "demo" }, { status: 400 });
     }
     return NextResponse.json(
       {

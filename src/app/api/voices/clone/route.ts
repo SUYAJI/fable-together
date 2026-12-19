@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   if (isDemoMode()) {
     return NextResponse.json(
       {
-        error: "Voice cloning is not performed in Demo Mode.",
+        error: "Voice cloning is turned off in this version.",
         mode: "demo",
         simulated: false,
         code: "DEMO_CLONING_PENDING",

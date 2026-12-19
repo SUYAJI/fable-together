@@ -110,7 +110,7 @@ export function InviteFriendsModal({ open, onOpenChange }: InviteFriendsModalPro
           <DialogTitle>{demoMode ? "Share Fable Together" : "Invite Friends"}</DialogTitle>
           <DialogDescription>
             {demoMode
-              ? "Copy a link to this interactive reconstruction."
+              ? "Copy a link to Fable Together."
               : "Share Fable Together with your friends and family."}
           </DialogDescription>
         </DialogHeader>

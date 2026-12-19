@@ -263,7 +263,7 @@
   /*
    * Cloud bank: soft cloud edge where a night band meets the page, echoing the painted
    * cloud transitions on the original site. Drawn by CloudBank (blurred SVG ellipses);
-   * colour follows the page background so it reads as cloud by day and mist at night.
+   * color follows the page background so it reads as cloud by day and mist at night.
    */
   .cloud-bank {
     position: relative;
@@ -350,7 +350,7 @@
 .animate-tutorial-line-draw { animation: tutorialLineDraw 0.8s ease-out forwards; }
 .animate-tutorial-tooltip-in { animation: tutorialTooltipIn 0.4s ease-out forwards; }
 
-/* Theme switching: colour-only transitions */
+/* Theme switching: color-only transitions */
 html, body, .bg-background, .bg-card, .bg-sidebar, .border, .border-r, .border-b, .border-t {
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }

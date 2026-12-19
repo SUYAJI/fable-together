@@ -231,14 +231,14 @@ export default function HomePage() {
               <div>
                 <p className="eyebrow mb-3">Voices</p>
                 <h2 id="voice-heading" className="text-4xl sm:text-5xl">
-                  Try a simulated family voice.
+                  Add a family voice.
                 </h2>
                 <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                  Explore how a family voice would be added to the library. This demo simulates cloning and uses browser voices for narration.
+                  See how a family member’s voice gets added to the library. In this version, narration uses your browser’s speech voices.
                 </p>
                 {demoMode && (
                   <Button asChild variant="outline" className="mt-6">
-                    <Link href="/voices/clone">Try the voice demo</Link>
+                    <Link href="/voices/clone">Try it</Link>
                   </Button>
                 )}
               </div>
@@ -249,18 +249,18 @@ export default function HomePage() {
             <section className="border-t" aria-labelledby="demo-heading">
               <div className="content-container grid gap-8 px-6 py-14 md:grid-cols-[1fr_1.2fr] md:px-8">
                 <div>
-                  <p className="eyebrow mb-3">About this demo</p>
+                  <p className="eyebrow mb-3">About this version</p>
                   <h2 id="demo-heading" className="text-3xl">
-                    A working reconstruction of Fable Together.
+                    Fable Together, running in your browser.
                   </h2>
                 </div>
                 <div className="space-y-3 text-muted-foreground">
                   <p>
-                    The pages, flows and components follow the original product. Production services are
-                    replaced with local behaviour: narration uses your browser&apos;s speech voices, voice cloning
-                    is simulated, and translations are stored with each story.
+                    The pages, flows, and components are the same as the full app. Here, narration uses your
+                    browser&apos;s speech voices, voice cloning walks through the steps without recording, and
+                    translations come with each story.
                   </p>
-                  <p>Accounts and activity are fictional. Nothing you do here is sent anywhere.</p>
+                  <p>Your account and activity stay in this browser.</p>
                   <Button asChild className="mt-3 gap-2">
                     <Link href="/dashboard">
                       Explore the app

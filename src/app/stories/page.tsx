@@ -62,7 +62,7 @@ export default function StoriesPage() {
         })
       }
     } catch (error: unknown) {
-      // User cancelled or error occurred
+      // User canceled or error occurred
       if (error instanceof Error && error.name !== 'AbortError') {
         // Only show error if it wasn't a user cancellation
         try {

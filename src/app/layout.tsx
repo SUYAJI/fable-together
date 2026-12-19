@@ -25,9 +25,9 @@ const newsreader = localFont({
 })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-const title = "Fable Together | Interactive Storytelling Demo"
+const title = "Fable Together | Family Storytelling"
 const description =
-  "Explore personalized stories, narration voices, translations, and family storytelling in an interactive reconstruction of Fable Together."
+  "Personalized bedtime stories with narration voices and translations, made for families to share."
 const socialImage = siteUrl ? `${siteUrl.replace(/\/$/, "")}/enchanted-forest-story.jpg` : undefined
 
 export const metadata: Metadata = {

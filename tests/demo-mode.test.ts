@@ -24,7 +24,7 @@ test("demo services return the deterministic user and profile without credential
   assert.deepEqual(await demoClientServices.profiles.getProfile(DEMO_USER.id), DEMO_PROFILE)
 })
 
-test("demo story repository returns the canonical sample stories", async () => {
+test("demo story repository returns the three stories", async () => {
   const stories = await demoStoryRepository.list()
 
   assert.deepEqual(
@@ -64,7 +64,7 @@ test("Demo Mode requires no production-service environment variables", async () 
   }
 })
 
-test("demo voice repository returns deterministic fictional voices", async () => {
+test("demo voice repository returns the same voices every time", async () => {
   const voices = await demoVoiceRepository.list()
 
   assert.equal(voices.length, 6)
@@ -152,7 +152,7 @@ test("preferred voice and Demo Voice metadata persist across repository reads an
   const state = getDemoState(storage)
   storage.setItem(DEMO_STATE_KEY, JSON.stringify({ ...state, preferredVoiceId: "demo-voice-gentle" }))
   assert.equal(getDemoState(storage).preferredVoiceId, "demo-voice-gentle")
-  // The schema deliberately retains no recording or upload values.
+  // The schema keeps no recording or upload values.
   assert.equal("recordedAudio" in getDemoState(storage), false)
   assert.equal("selectedFileUrl" in getDemoState(storage), false)
   resetDemoState(storage)
@@ -168,7 +168,7 @@ test("preferred voice and Demo Voice metadata persist across repository reads an
   assert.equal(getDemoState().createdVoice, null)
 })
 
-test("all four showcase quests award their exact credits once and reset to the canonical balance", () => {
+test("each quest awards its credits once and reset restores the starting balance", () => {
   resetDemoState()
   const actions = ["story_opened", "voice_previewed", "narration_created", "demo_voice_created"] as const
   const balances = [160, 170, 190, 210]
@@ -191,7 +191,7 @@ test("all four showcase quests award their exact credits once and reset to the c
 test("Demo Voice creation changes library counts and deletion restores a safe preferred voice", () => {
   resetDemoState()
   assert.deepEqual(getDemoCounts(), { stories: 3, voices: 6 })
-  const created = createDemoVoice({ name: "Campfire Voice", description: "A local showcase voice.", tags: ["Family"] })
+  const created = createDemoVoice({ name: "Campfire Voice", description: "A local test voice.", tags: ["Family"] })
   assert.equal(created.name, "Campfire Voice")
   assert.equal(getDemoVoices().length, 7)
   assert.equal(getDemoState().preferredVoiceId, "demo-voice-created")

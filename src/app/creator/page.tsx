@@ -17,7 +17,7 @@ const useCases = [
   {
     id: "stories",
     title: "Story Library",
-    description: "Browse three illustrated sample stories and open any title for a closer look.",
+    description: "Browse three illustrated stories and open any title for a closer look.",
     icon: BookOpen,
   },
   {
@@ -29,7 +29,7 @@ const useCases = [
   {
     id: "demo-voice",
     title: "Demo Voice",
-    description: "Create a simulated voice that appears throughout the library without storing a recording.",
+    description: "Create a voice that appears throughout the library, without recording anything.",
     icon: Sparkles,
   },
   {
@@ -41,7 +41,7 @@ const useCases = [
   {
     id: "quests",
     title: "Quests and Credits",
-    description: "Follow four short quests and see the fictional credit balance update as you explore.",
+    description: "Follow four short quests and watch your credit balance change as you explore.",
     icon: Headphones,
   },
 ]
@@ -57,31 +57,31 @@ const faqs: FAQItem[] = [
     id: "voices",
     question: "What voices are available?",
     answer:
-      "The library starts with six fictional narration profiles. Previewing or selecting one changes the voice used for story playback.",
+      "The library starts with six narration voices. Previewing or selecting one changes the voice used for story playback.",
   },
   {
     id: "demo-voice",
     question: "Does Create Demo Voice record or clone me?",
     answer:
-      "No. The showcase simulates the product flow and creates a named Demo Voice for use across the interface. No recording is uploaded or retained.",
+      "No. It walks through the voice cloning flow and adds a named Demo Voice you can use across the app. Nothing is recorded or uploaded.",
   },
   {
     id: "translations",
     question: "Where do the translations come from?",
     answer:
-      "Each sample story includes stored English, Spanish, French, Mandarin, and Hindi text. Changing the language does not contact a translation service.",
+      "Each story comes with English, Spanish, French, Mandarin, and Hindi text, so switching languages is instant.",
   },
   {
     id: "credits",
-    question: "How do credits work in the demo?",
+    question: "How do credits work?",
     answer:
-      "Fable Explorer begins with 150 fictional credits. Each of the four showcase quests grants its listed reward once.",
+      "Fable Explorer starts with 150 credits. Each of the four quests gives its reward once.",
   },
   {
     id: "search",
     question: "What can I search for?",
     answer:
-      "Use the header search to find any sample story, fixture voice, or the Demo Voice you create.",
+      "Use the search in the header to find any story or voice, including the Demo Voice you create.",
   },
   {
     id: "persistence",
