@@ -150,7 +150,7 @@ export default function HomePage() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-night">
                 <Image
                   src="/enchanted-forest-story.jpg"
-                  alt="Illustration from The Enchanted Forest: a girl walking toward a glowing doorway under old trees"
+                  alt="Illustration from The Enchanted Forest: the fairy Zara flying between old trees with kind faces, with a fox and a bluebird beside her"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
