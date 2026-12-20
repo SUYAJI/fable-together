@@ -5,7 +5,7 @@ import { getClientServices } from "@/lib/services/client";
 export function SignOutButton() {
   if (isDemoMode()) {
     return (
-      <span className="rounded border px-3 py-2 text-sm text-muted-foreground">
+      <span className="pill border text-muted-foreground">
         Demo Mode
       </span>
     );
@@ -17,7 +17,7 @@ export function SignOutButton() {
         await getClientServices().auth.signOut();
         window.location.href = "/";
       }}
-      className="rounded border px-3 py-2"
+      className="pill border"
     >
       Sign out
     </button>

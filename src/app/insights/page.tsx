@@ -1,6 +1,5 @@
 "use client"
 
-import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { DashboardTutorial } from "@/components/dashboard-tutorial"
 import { Card, CardContent } from "@/components/ui/card"
@@ -10,7 +9,6 @@ import { AnimatedCounter } from "@/components/animated-counter"
 export default function InsightsPage() {
   return (
     <div className="flex h-screen">
-      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

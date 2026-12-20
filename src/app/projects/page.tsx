@@ -1,4 +1,3 @@
-import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -7,7 +6,6 @@ import { FolderOpen, Plus } from "lucide-react"
 export default function ProjectsPage() {
   return (
     <div className="flex h-screen">
-      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto" role="main" tabIndex={-1}>

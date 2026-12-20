@@ -1,6 +1,5 @@
 "use client"
 
-import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { SimpleQuestCard } from "@/components/simple-quest-card"
 import { SIMPLE_QUESTS } from "@/lib/simple-quests"
@@ -112,7 +111,6 @@ export default function QuestsPage() {
 
   return (
     <div className="flex h-screen">
-      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

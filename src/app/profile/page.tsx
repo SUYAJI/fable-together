@@ -1,6 +1,5 @@
 "use client"
 
-import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -502,7 +501,6 @@ export default function ProfilePage() {
   if (loading) {
     return (
       <div className="flex h-screen">
-        <AppSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader />
           <main id="main-content" className="flex-1 overflow-y-auto flex items-center justify-center" role="main" tabIndex={-1}>
@@ -516,7 +514,6 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="flex h-screen">
-        <AppSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader />
           <main id="main-content" className="flex-1 overflow-y-auto flex items-center justify-center" role="main" tabIndex={-1}>
@@ -535,7 +532,6 @@ export default function ProfilePage() {
 
   return (
     <div className="flex h-screen">
-      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader user={user} />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 import localFont from "next/font/local"
-import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
@@ -13,14 +12,15 @@ import { isDemoMode } from "@/lib/app-mode"
 import "../styles/globals.css"
 
 // Fonts are self-hosted so the build does not depend on Google Fonts.
-// Geist ships with the geist package (variables --font-geist-sans / --font-geist-mono).
-// Newsreader is the storybook serif for titles and story text (SIL OFL, src/fonts).
-const newsreader = localFont({
+// Baloo 2 is the one typeface for titles, interface and story text (SIL OFL, src/fonts).
+// Its Devanagari file covers the Hindi stories; Chinese falls back to the device font.
+const baloo = localFont({
   src: [
-    { path: "../fonts/newsreader-latin-opsz-normal.woff2", style: "normal", weight: "200 800" },
-    { path: "../fonts/newsreader-latin-opsz-italic.woff2", style: "italic", weight: "200 800" },
+    { path: "../fonts/baloo-2-latin-wght-normal.woff2", style: "normal", weight: "400 800" },
+    { path: "../fonts/baloo-2-latin-ext-wght-normal.woff2", style: "normal", weight: "400 800" },
+    { path: "../fonts/baloo-2-devanagari-wght-normal.woff2", style: "normal", weight: "400 800" },
   ],
-  variable: "--font-newsreader",
+  variable: "--font-baloo",
   display: "swap",
 })
 
@@ -100,11 +100,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#121a2b" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#fbf2e2" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#10231b" media="(prefers-color-scheme: dark)" />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable} font-sans antialiased`}
+        className={`${baloo.variable} ${GeistMono.variable} font-sans antialiased`}
       >
         <a
           href="#main-content"

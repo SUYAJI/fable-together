@@ -1,12 +1,11 @@
 /**
  * Fable Together design system
  *
- * Two themes taken from the original fabletogether.com identity:
- * - Night: the moonlit forest, deep blue-black with a lantern-amber accent.
- * - Cloud (light, default): the cloud bank and morning sky, mist white with night-blue ink.
+ * One bold rounded typeface (Baloo 2), cream and forest green, orange for actions only,
+ * and one flat color per story language. Pills, squircle frames, no gradients.
  *
- * Type: Newsreader (serif) for titles and story text, Geist for interface.
- * Shapes: pill buttons, softly rounded cards, hairline borders, no gradients on controls.
+ * - Day (light, default): cream page with forest-green ink.
+ * - Night (dark): deep forest page with cream ink. Language colors stay the same in both.
  */
 
 @import 'tailwindcss';
@@ -14,98 +13,108 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Cloud theme (light) */
 :root {
-  --background: oklch(0.975 0.008 250);
-  --foreground: oklch(0.25 0.045 262);
-  --card: oklch(0.995 0.003 250);
-  --card-foreground: oklch(0.25 0.045 262);
-  --popover: oklch(0.995 0.003 250);
-  --popover-foreground: oklch(0.25 0.045 262);
-  --primary: oklch(0.3 0.065 262);
-  --primary-foreground: oklch(0.98 0.006 250);
-  --secondary: oklch(0.94 0.014 252);
-  --secondary-foreground: oklch(0.28 0.05 262);
-  --muted: oklch(0.95 0.01 252);
-  --muted-foreground: oklch(0.5 0.03 262);
-  --accent: oklch(0.93 0.018 252);
-  --accent-foreground: oklch(0.25 0.045 262);
-  --destructive: oklch(0.56 0.19 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.014 255);
-  --input: oklch(0.88 0.016 255);
-  --ring: oklch(0.62 0.12 68);
+  --background: #fbf2e2;
+  --foreground: #1e4a39;
+  --card: #fffdf8;
+  --card-foreground: #1e4a39;
+  --popover: #fffdf8;
+  --popover-foreground: #1e4a39;
+  --primary: #1e4a39;
+  --primary-foreground: #fbf2e2;
+  --secondary: #f1e6cf;
+  --secondary-foreground: #1e4a39;
+  --muted: #f3e9d4;
+  --muted-foreground: #53705f;
+  --accent: #efe3ca;
+  --accent-foreground: #1e4a39;
+  --destructive: #c2331a;
+  --destructive-foreground: #fffdf8;
+  --border: #e2d6bb;
+  --input: #cfc4a8;
+  --ring: #f2542d;
 
-  /* Brand accents */
-  --lantern: oklch(0.72 0.13 68);          /* campfire / lantern amber */
-  --lantern-soft: oklch(0.72 0.13 68 / 0.14);
-  --moon: oklch(0.94 0.02 90);             /* moonlight */
-  --night: oklch(0.2 0.04 262);            /* fixed night blue for hero bands */
-  --night-deep: oklch(0.15 0.035 262);
-  --cloud: oklch(0.985 0.005 250);
+  /* Brand */
+  --action: #f2542d;               /* orange: the main action on a page, and the current sentence */
+  --action-foreground: #fffdf8;
+  --forest: #1e4a39;               /* fixed green for the player and bands, in both themes */
+  --forest-deep: #163a2c;
+  --cream: #fbf2e2;
 
-  --chart-1: oklch(0.3 0.065 262);
-  --chart-2: oklch(0.72 0.13 68);
-  --chart-3: oklch(0.6 0.06 240);
-  --chart-4: oklch(0.8 0.05 250);
-  --chart-5: oklch(0.55 0.09 30);
+  /* One color per story language. Cards, highlights and progress take the story's language color. */
+  --lang-en: #d6f066;
+  --lang-es: #ffc48c;
+  --lang-fr: #a8d4f5;
+  --lang-zh: #f7b3c8;
+  --lang-hi: #cbb9f2;
+  --lang: var(--lang-en);
 
-  --radius: 0.875rem;
+  /* Names kept from the earlier theme so existing components pick up the new palette */
+  --lantern: var(--action);
+  --lantern-soft: rgb(242 84 45 / 0.14);
+  --moon: var(--cream);
+  --night: var(--forest);
+  --night-deep: var(--forest-deep);
+  --cloud: var(--cream);
 
-  --sidebar: oklch(0.985 0.005 250);
-  --sidebar-foreground: oklch(0.25 0.045 262);
-  --sidebar-primary: oklch(0.3 0.065 262);
-  --sidebar-primary-foreground: oklch(0.98 0.006 250);
-  --sidebar-accent: oklch(0.93 0.018 252);
-  --sidebar-accent-foreground: oklch(0.25 0.045 262);
-  --sidebar-border: oklch(0.9 0.014 255);
-  --sidebar-ring: oklch(0.62 0.12 68);
+  --chart-1: #1e4a39;
+  --chart-2: #f2542d;
+  --chart-3: #a8d4f5;
+  --chart-4: #d6f066;
+  --chart-5: #cbb9f2;
+
+  --radius: 1.25rem;
+
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #1e4a39;
+  --sidebar-primary: #1e4a39;
+  --sidebar-primary-foreground: #fbf2e2;
+  --sidebar-accent: #efe3ca;
+  --sidebar-accent-foreground: #1e4a39;
+  --sidebar-border: #e2d6bb;
+  --sidebar-ring: #f2542d;
 }
 
-/* Night theme (dark) */
 .dark {
-  --background: oklch(0.175 0.032 262);
-  --foreground: oklch(0.95 0.012 250);
-  --card: oklch(0.215 0.036 262);
-  --card-foreground: oklch(0.95 0.012 250);
-  --popover: oklch(0.225 0.038 262);
-  --popover-foreground: oklch(0.95 0.012 250);
-  --primary: oklch(0.82 0.11 75);
-  --primary-foreground: oklch(0.2 0.04 262);
-  --secondary: oklch(0.27 0.04 262);
-  --secondary-foreground: oklch(0.95 0.012 250);
-  --muted: oklch(0.245 0.036 262);
-  --muted-foreground: oklch(0.74 0.028 255);
-  --accent: oklch(0.28 0.042 262);
-  --accent-foreground: oklch(0.96 0.012 250);
-  --destructive: oklch(0.62 0.17 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.32 0.038 262);
-  --input: oklch(0.34 0.04 262);
-  --ring: oklch(0.82 0.11 75);
+  --background: #10231b;
+  --foreground: #fbf2e2;
+  --card: #17332a;
+  --card-foreground: #fbf2e2;
+  --popover: #17332a;
+  --popover-foreground: #fbf2e2;
+  --primary: #fbf2e2;
+  --primary-foreground: #163a2c;
+  --secondary: #1f4034;
+  --secondary-foreground: #fbf2e2;
+  --muted: #1b392e;
+  --muted-foreground: #a9c0b2;
+  --accent: #234739;
+  --accent-foreground: #fbf2e2;
+  --destructive: #e0563c;
+  --destructive-foreground: #fffdf8;
+  --border: #2b4f40;
+  --input: #35604e;
+  --ring: #f2542d;
 
-  --lantern: oklch(0.82 0.11 75);
-  --lantern-soft: oklch(0.82 0.11 75 / 0.14);
+  --forest: #1e4a39;
+  --forest-deep: #0c1c15;
+  --lantern-soft: rgb(242 84 45 / 0.2);
 
-  --chart-1: oklch(0.82 0.11 75);
-  --chart-2: oklch(0.75 0.06 240);
-  --chart-3: oklch(0.6 0.08 262);
-  --chart-4: oklch(0.9 0.02 250);
-  --chart-5: oklch(0.65 0.12 30);
+  --chart-1: #fbf2e2;
 
-  --sidebar: oklch(0.155 0.03 262);
-  --sidebar-foreground: oklch(0.95 0.012 250);
-  --sidebar-primary: oklch(0.82 0.11 75);
-  --sidebar-primary-foreground: oklch(0.2 0.04 262);
-  --sidebar-accent: oklch(0.24 0.038 262);
-  --sidebar-accent-foreground: oklch(0.96 0.012 250);
-  --sidebar-border: oklch(0.27 0.035 262);
-  --sidebar-ring: oklch(0.82 0.11 75);
+  --sidebar: #0c1c15;
+  --sidebar-foreground: #fbf2e2;
+  --sidebar-primary: #fbf2e2;
+  --sidebar-primary-foreground: #163a2c;
+  --sidebar-accent: #1f4034;
+  --sidebar-accent-foreground: #fbf2e2;
+  --sidebar-border: #2b4f40;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-baloo), system-ui, sans-serif;
+  /* Titles use the same family; the name is kept for components that ask for font-serif. */
+  --font-serif: var(--font-baloo), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -133,6 +142,12 @@
   --color-night: var(--night);
   --color-night-deep: var(--night-deep);
   --color-cloud: var(--cloud);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-cream: var(--cream);
+  --color-lang: var(--lang);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -165,16 +180,22 @@
     font-size: 1rem;
     line-height: 1.6;
   }
-  /* Page and section titles use the storybook serif. Small UI headings (h3 and below) stay in Geist. */
-  h1, h2 {
-    font-family: var(--font-newsreader), Georgia, serif;
+  body {
     font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+  }
+  h1, h2 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
   }
   h3, h4, h5, h6 {
+    font-weight: 700;
     letter-spacing: -0.01em;
-    line-height: 1.3;
+    line-height: 1.2;
+  }
+  /* Baloo sits low in its line box, so buttons and pills get a little extra top padding. */
+  button, [role="button"], .pill {
+    padding-top: 0.12em;
   }
   h1, h2, h3, h4, h5, h6, p {
     color: inherit;
@@ -188,7 +209,25 @@
 @layer components {
   /* Eyebrow label above titles */
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground;
+    @apply text-sm font-bold text-muted-foreground;
+  }
+
+  /* Language color: put one of these on an element and --lang resolves for everything inside it. */
+  .lang-en { --lang: var(--lang-en); }
+  .lang-es { --lang: var(--lang-es); }
+  .lang-fr { --lang: var(--lang-fr); }
+  .lang-zh { --lang: var(--lang-zh); }
+  .lang-hi { --lang: var(--lang-hi); }
+
+  /* Squircle frame for covers and portraits */
+  .squircle {
+    aspect-ratio: 1;
+    border-radius: 30%;
+    overflow: hidden;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 text-sm font-bold leading-7;
   }
 
   .content-container {
@@ -201,17 +240,17 @@
 
   /* Cards: quiet surface, hairline border, no glass effect */
   .glass-card {
-    @apply bg-card text-card-foreground border border-border shadow-[0_1px_2px_oklch(0.2_0.04_262/0.04)];
+    @apply bg-card text-card-foreground border border-border shadow-none;
   }
   .card-elevated {
-    @apply rounded-xl border border-border bg-card shadow-[0_1px_2px_oklch(0.2_0.04_262/0.05)];
+    @apply rounded-xl border border-border bg-card shadow-none;
   }
   .card-story {
     @apply transition-[transform,box-shadow] duration-300 ease-out;
   }
   .card-story:hover {
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px -24px oklch(0.15 0.04 262 / 0.45);
+    box-shadow: 0 14px 0 -8px var(--forest);
   }
   .card-interactive {
     @apply transition-colors hover:border-foreground/20;
@@ -257,7 +296,7 @@
   /* Night band: fixed dark surface used for heroes in both themes */
   .night-band {
     background-color: var(--night);
-    color: oklch(0.95 0.012 250);
+    color: var(--cream);
   }
 
   /*
@@ -277,9 +316,9 @@
 
   /* Story reading text */
   .story-prose {
-    font-family: var(--font-newsreader), Georgia, serif;
-    font-size: 1.1875rem;
-    line-height: 1.75;
+    font-size: 1.375rem;
+    line-height: 1.6;
+    font-weight: 500;
     letter-spacing: 0;
   }
   /* Drop cap only for Latin-script languages (set by the component) */
@@ -297,7 +336,7 @@
   }
 
   .text-display {
-    font-family: var(--font-newsreader), Georgia, serif;
+    font-weight: 800;
   }
   .text-brand-purple {
     color: var(--primary);

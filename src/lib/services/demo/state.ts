@@ -33,6 +33,13 @@ export interface DemoVoiceMetadata {
   tags: string[]
 }
 
+// A card is one saved narration: a story read by a voice in a language.
+export interface DemoCard {
+  storyId: number
+  voiceId: string
+  language: string
+}
+
 export interface DemoState {
   version: typeof DEMO_STATE_VERSION
   profile: AppProfile
@@ -40,6 +47,7 @@ export interface DemoState {
   credits: { available: number; total: number }
   quests: DemoQuest[]
   createdVoice: DemoVoiceMetadata | null
+  cards: DemoCard[]
   notificationReadIds: string[]
   preferences: { sidebarCollapsed: boolean; storyLanguage: string }
 }
@@ -62,6 +70,15 @@ function defaults(): DemoState {
     credits: { available: DEMO_CREDITS.available, total: DEMO_CREDITS.total },
     quests: questDefinitions.map((quest) => ({ ...quest, progress: 0, status: "not_started", completed_at: null })),
     createdVoice: null,
+    cards: [
+      { storyId: 1, voiceId: "demo-voice-wise", language: "en" },
+      { storyId: 3, voiceId: "demo-voice-calm", language: "es" },
+      { storyId: 2, voiceId: "demo-voice-bright", language: "fr" },
+      { storyId: 1, voiceId: "demo-voice-gentle", language: "hi" },
+      { storyId: 3, voiceId: "demo-voice-warm", language: "zh" },
+      { storyId: 2, voiceId: "demo-voice-wise", language: "en" },
+      { storyId: 1, voiceId: "demo-voice-warm", language: "fr" },
+    ],
     notificationReadIds: [],
     preferences: { sidebarCollapsed: false, storyLanguage: "en" },
   }
@@ -164,6 +181,19 @@ export function deleteDemoVoice() {
     createdVoice: null,
     preferredVoiceId: state.preferredVoiceId === "demo-voice-created" ? "demo-voice-warm" : state.preferredVoiceId,
   })
+}
+
+const sameCard = (a: DemoCard, b: DemoCard) => a.storyId === b.storyId && a.voiceId === b.voiceId && a.language === b.language
+
+export function hasDemoCard(card: DemoCard) {
+  return getDemoState().cards.some((item) => sameCard(item, card))
+}
+
+// Called the first time a story is narrated by a voice in a language. Newest card first.
+export function addDemoCard(card: DemoCard) {
+  const state = getDemoState()
+  if (state.cards.some((item) => sameCard(item, card))) return state
+  return saveDemoState({ ...state, cards: [card, ...state.cards] })
 }
 
 export function getDemoVoices() {

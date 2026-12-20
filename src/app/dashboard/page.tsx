@@ -4,23 +4,21 @@ import { useEffect, useState } from "react"
 import { DashboardQuests } from "@/components/dashboard-quests"
 import Link from "next/link"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
-import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { Button } from "@/components/ui/button"
-import { BookOpen, Headphones, Languages, MessageSquare, Mic } from "lucide-react"
-import { StoryCard } from "@/components/story-card"
+import { MessageSquare } from "lucide-react"
+import { StoryVoiceCard } from "@/components/story-voice-card"
+import { PixelIcon } from "@/components/pixel-icon"
 import { DEMO_STORIES as stories } from "@/lib/services/demo/story-repository"
 import { getClientServices } from "@/lib/services/client"
 import { DashboardContentWrapper } from "@/components/dashboard-content-wrapper"
 import { DashboardNavigationProgress } from "@/components/dashboard-navigation-progress"
 import { NewsTicker } from "@/components/news-ticker"
 import { DashboardTutorial } from "@/components/dashboard-tutorial"
-import { useToast } from "@/hooks/use-toast"
 import { AnimatedCounter } from "@/components/animated-counter"
 import { FeedbackModal } from "@/components/feedback-modal"
 import { isDemoMode } from "@/lib/app-mode"
-import { getDemoState, getDemoVoices, subscribeDemoState } from "@/lib/services/demo/state"
+import { getDemoState, getDemoVoices, subscribeDemoState, type DemoCard } from "@/lib/services/demo/state"
 
 interface UserProfile {
   id: string
@@ -29,90 +27,15 @@ interface UserProfile {
   first_name?: string
 }
 
-// Featured on the dashboard as tonight's story
-const FEATURED_STORY_ID = 3
-
-const steps = [
-  {
-    title: "Pick a story",
-    description: "Illustrated stories to read on the page or hear aloud.",
-    href: "/stories",
-    icon: BookOpen,
-  },
-  {
-    title: "Choose a voice",
-    description: "Choose a narrator or try adding a family voice.",
-    href: "/voices",
-    icon: Mic,
-  },
-  {
-    title: "Listen in five languages",
-    description: "English, Spanish, French, Chinese and Hindi, at any speed.",
-    href: `/stories?story=${FEATURED_STORY_ID}`,
-    icon: Languages,
-  },
-]
-
 export default function DashboardPage() {
-  const router = useRouter()
-  const { toast } = useToast()
   const [user, setUser] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [creditsRemaining, setCreditsRemaining] = useState<number>(150)
   const [storiesCount, setStoriesCount] = useState<number>(0)
   const [voicesCount, setVoicesCount] = useState<number>(0)
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false)
-  // Share story functionality - uses Web Share API when available, falls back to clipboard
-  const handleShareStory = async (storyTitle: string, storyId: number, e: React.MouseEvent) => {
-    e.stopPropagation()
-    e.preventDefault()
-    
-    // Build share URL that links directly to the story
-    const shareUrl = `${window.location.origin}/stories?story=${storyId}`
-    
-    const shareData = {
-      title: `Check out "${storyTitle}" on Fable Together`,
-      text: `I found this great story: "${storyTitle}". Check it out on Fable Together!`,
-      url: shareUrl,
-    }
-
-    try {
-      // Try Web Share API first (works on mobile and some desktop browsers)
-      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-        await navigator.share(shareData)
-        toast({
-          title: "Story shared!",
-          description: "Thanks for sharing this story.",
-        })
-      } else {
-        // Fallback: Copy link to clipboard for browsers without Web Share API
-        await navigator.clipboard.writeText(shareUrl)
-        toast({
-          title: "Link copied!",
-          description: "Story link has been copied to your clipboard. Share it with friends!",
-        })
-      }
-    } catch (error: unknown) {
-      // User canceled or error occurred - don't show error if user just canceled
-      if (error instanceof Error && error.name !== 'AbortError') {
-        try {
-          // Fallback to clipboard if share failed
-          await navigator.clipboard.writeText(shareUrl)
-          toast({
-            title: "Link copied!",
-            description: "Story link has been copied to your clipboard.",
-          })
-        } catch {
-          toast({
-            title: "Share failed",
-            description: "Unable to share. Please try again.",
-            variant: "destructive",
-          })
-        }
-      }
-    }
-  }
-
+  const [cards, setCards] = useState<DemoCard[]>([])
+  const [voices, setVoices] = useState<ReturnType<typeof getDemoVoices>>([])
   useEffect(() => {
     if (isDemoMode()) {
       const syncDemoDashboard = () => {
@@ -122,6 +45,8 @@ export default function DashboardPage() {
         setCreditsRemaining(demo.credits.available)
         setStoriesCount(3)
         setVoicesCount(getDemoVoices().length)
+        setCards(demo.cards)
+        setVoices(getDemoVoices())
         setLoading(false)
       }
       syncDemoDashboard()
@@ -243,7 +168,6 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex h-screen">
-        <AppSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader />
           <main className="flex-1 overflow-y-auto bg-background">
@@ -261,12 +185,9 @@ export default function DashboardPage() {
     )
   }
 
-  const featuredStory = stories.find((story) => story.id === FEATURED_STORY_ID) ?? stories[0]
-  const firstName = user?.first_name || user?.display_name?.split(" ")[0]
 
   return (
     <div className="flex h-screen">
-      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader user={user} />
         <NewsTicker />
@@ -274,109 +195,77 @@ export default function DashboardPage() {
           <DashboardNavigationProgress />
           <DashboardContentWrapper>
             <div className="mx-auto max-w-full px-4 sm:max-w-4xl sm:px-6 lg:max-w-6xl lg:px-8 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16">
-              {/* Greeting */}
               <header className="mb-6 sm:mb-8">
-                <p className="eyebrow mb-3">
-                  {isDemoMode() ? "Interactive demo" : firstName ? `Welcome back, ${firstName}` : "Welcome back"}
+                <h1 className="text-5xl sm:text-6xl">Your cards</h1>
+                <p className="mt-3 text-lg sm:text-xl">
+                  A story and a voice make a card. The card&apos;s color is its language.
                 </p>
-                <h1 className="text-4xl sm:text-5xl">What shall we read tonight?</h1>
               </header>
 
-              {/* Tonight's story */}
-              <section aria-labelledby="featured-heading" className="night-band mb-10 overflow-hidden rounded-3xl sm:mb-14">
-                <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr]">
-                  <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px]">
-                    <Image
-                      src={featuredStory.thumbnail}
-                      alt={`Illustration for ${featuredStory.title}`}
-                      fill
-                      priority
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 55vw"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center gap-4 p-6 sm:p-8 lg:p-10">
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-white/60">
-                      Tonight&apos;s story · {featuredStory.category} · {featuredStory.duration}
-                    </p>
-                    <h2 id="featured-heading" className="text-3xl sm:text-4xl text-white">
-                      {featuredStory.title}
-                    </h2>
-                    <p className="text-base leading-relaxed text-white/75">{featuredStory.summary}</p>
-                    <p className="text-sm text-white/55">
-                      by {featuredStory.creators.map((creator) => creator.name).join(", ")}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-3">
-                      <Button
-                        size="lg"
-                        className="gap-2 bg-[var(--moon)] text-[var(--night)] hover:bg-white"
-                        onClick={() => router.push(`/stories?story=${featuredStory.id}`)}
-                      >
-                        <Headphones className="h-4 w-4" aria-hidden="true" />
-                        Listen now
-                      </Button>
-                      <Button
-                        asChild
-                        size="lg"
-                        variant="ghost"
-                        className="text-white hover:bg-white/10 hover:text-white"
-                      >
-                        <Link href="/stories">Browse the library</Link>
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+              {/* Saved narrations, newest first */}
+              <section aria-label="Your cards" className="mb-12 sm:mb-16">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
+                  {cards.map((card) => {
+                    const story = stories.find((item) => item.id === card.storyId)
+                    const voice = voices.find((item) => item.id === card.voiceId)
+                    if (!story || !voice) return null
+                    return (
+                      <li key={`${card.storyId}-${card.voiceId}-${card.language}`} className="flex">
+                        <StoryVoiceCard story={story} voice={voice} language={card.language} className="w-full" />
+                      </li>
+                    )
+                  })}
+                  <li className="flex">
+                    <Link
+                      href="/stories"
+                      className="flex min-h-40 w-full flex-col items-center justify-center gap-3 rounded-[1.25rem] border-[2.5px] border-dashed border-foreground text-lg font-bold hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none sm:rounded-[1.625rem] sm:text-xl"
+                    >
+                      <PixelIcon name="plus" size={32} />
+                      New card
+                    </Link>
+                  </li>
+                </ul>
               </section>
 
-              {/* How it works */}
-              <section aria-labelledby="steps-heading" className="mb-12 sm:mb-16">
-                <h2 id="steps-heading" className="sr-only">How Fable Together works</h2>
-                <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-                  {steps.map((step, index) => (
-                    <li key={step.title}>
-                      <Link
-                        href={step.href}
-                        className="card-interactive flex h-full items-start gap-4 rounded-2xl border bg-card p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        <span className="step-number mt-0.5">{index + 1}</span>
-                        <span className="flex-1">
-                          <span className="flex items-center gap-2 font-medium">
-                            <step.icon className="h-4 w-4 text-lantern" aria-hidden="true" />
-                            {step.title}
+              {/* The two things a card is made from */}
+              <div className="mb-14 grid gap-10 sm:mb-20 lg:grid-cols-[3fr_5fr] lg:gap-12">
+                <section aria-labelledby="pick-story-heading">
+                  <h2 id="pick-story-heading" className="mb-4 text-2xl sm:text-3xl">Pick a story</h2>
+                  <ul className="grid grid-cols-3 gap-3 sm:gap-4">
+                    {stories.map((story) => (
+                      <li key={story.id}>
+                        <Link
+                          href={`/stories?story=${story.id}`}
+                          className="group block rounded-2xl text-center text-sm leading-tight font-bold focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
+                        >
+                          <span className="squircle relative mb-2.5 block outline-4 outline-offset-[3px] outline-transparent group-hover:outline-action">
+                            <Image src={story.thumbnail} alt="" fill className="object-cover" sizes="(max-width: 1024px) 30vw, 140px" />
                           </span>
-                          <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                            {step.description}
+                          {story.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section aria-labelledby="pick-voice-heading">
+                  <h2 id="pick-voice-heading" className="mb-4 text-2xl sm:text-3xl">Pick a voice</h2>
+                  <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">
+                    {voices.filter((voice) => "avatar" in voice).map((voice) => (
+                      <li key={voice.id}>
+                        <Link
+                          href="/voices"
+                          className="group block rounded-2xl text-center text-sm leading-tight font-bold focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
+                        >
+                          <span className="squircle relative mb-2.5 block outline-4 outline-offset-[3px] outline-transparent group-hover:outline-action">
+                            <Image src={(voice as { avatar: string }).avatar} alt="" fill className="object-cover" sizes="(max-width: 640px) 30vw, 110px" />
                           </span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-
-              {/* Library */}
-              <section aria-labelledby="library-heading" className="mb-14 sm:mb-20">
-                <div className="mb-5 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="eyebrow mb-2">Library</p>
-                    <h2 id="library-heading" className="text-3xl">Stories</h2>
-                  </div>
-                  <Button asChild variant="outline">
-                    <Link href="/stories">View all</Link>
-                  </Button>
-                </div>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-                  {stories.map((story) => (
-                    <StoryCard
-                      key={story.id}
-                      story={story}
-                      languageCount={Object.keys(story.translations).length}
-                      onOpen={() => router.push(`/stories?story=${story.id}`)}
-                      onShare={(event) => handleShareStory(story.title, story.id, event)}
-                    />
-                  ))}
-                </div>
-              </section>
+                          {voice.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
 
               {/* Progress: stats and quests */}
               <section aria-labelledby="progress-heading">
