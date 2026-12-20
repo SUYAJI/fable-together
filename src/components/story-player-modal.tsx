@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ArrowLeft, Pause, Play } from "lucide-react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { AudioPlayer } from "@/components/audio-player"
+import { wordAt } from "@/lib/services/demo/recorded-narration"
 import { createBrowserNarration, getBrowserNarrationUnavailableMessage, isBrowserNarrationAvailable } from "@/lib/browser-narration"
 
 interface Creator {
@@ -27,6 +28,7 @@ export interface PlayerStory {
 export interface PlayerNarration {
   playback: "audio" | "browser-speech"
   audioUrl?: string
+  wordEnds?: number[]
   text: string
   voiceName: string
   speed: number
@@ -109,6 +111,23 @@ export function StoryPlayerModal({ story, narration, open, onOpenChange }: Story
     setIsBrowserPlaying(true)
   }
 
+  const wordEnds = narration?.wordEnds
+  const speed = narration?.speed ?? 1
+  const followAudio = useCallback(
+    (seconds: number) => {
+      if (audioRef.current && audioRef.current.playbackRate !== speed) audioRef.current.playbackRate = speed
+      if (wordEnds?.length) setHighlightedWord(wordAt(wordEnds, seconds))
+    },
+    [wordEnds, speed],
+  )
+  const applySpeed = useCallback(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed
+  }, [speed])
+
+  useEffect(() => {
+    setHighlightedWord(0)
+  }, [narration])
+
   useEffect(() => {
     if (!textRef.current || highlightedWord < 1) return
     textRef.current.querySelectorAll(".word")[highlightedWord]?.scrollIntoView({ behavior: "smooth", block: "center" })
@@ -144,7 +163,7 @@ export function StoryPlayerModal({ story, narration, open, onOpenChange }: Story
             </div>
 
             {isAudioNarration ? (
-              <AudioPlayer src={narration.audioUrl!} audioRef={audioRef} />
+              <AudioPlayer src={narration.audioUrl!} audioRef={audioRef} onTimeUpdate={followAudio} onPlay={applySpeed} />
             ) : narration?.playback === "browser-speech" ? (
               <div className="space-y-3 rounded-2xl border p-4">
                 <p className="text-sm font-medium">{narration.disclosure || "Browser narration preview"}</p>
@@ -167,8 +186,8 @@ export function StoryPlayerModal({ story, narration, open, onOpenChange }: Story
           {playerText && (
             <section className="space-y-3">
                             <div ref={textRef} className="max-h-72 overflow-y-auto rounded-2xl border bg-card px-5 py-4 font-serif text-lg leading-relaxed" aria-label="Story text">
-                {playerText.split(" ").map((word, index) => (
-                  <span key={`${word}-${index}`} className={`word inline-block mr-1 transition-colors ${index === highlightedWord ? "bg-lantern/25 rounded px-1" : ""}`}>{word}</span>
+                {playerText.split(" ").map((word, index, words) => (
+                  <span key={`${word}-${index}`} className={`word inline-block mr-1 transition-colors ${index === highlightedWord && words.length > 1 ? "bg-lantern/25 rounded px-1" : ""}`}>{word}</span>
                 ))}
               </div>
             </section>

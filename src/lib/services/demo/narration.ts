@@ -1,14 +1,8 @@
 import { demoStoryRepository } from "@/lib/services/demo/story-repository"
+import { findRecordedNarration } from "@/lib/services/demo/recorded-narration"
 import { demoVoiceRepository } from "@/lib/services/demo/voice-repository"
 
 export type DemoNarrationPlayback = "audio" | "browser-speech"
-
-export interface DemoNarrationManifestEntry {
-  storyId: number
-  voiceId: string
-  audioUrl: string
-  durationSeconds?: number
-}
 
 export interface DemoNarrationRequest {
   storyId: number
@@ -28,13 +22,10 @@ export interface DemoNarrationResult {
   playback: DemoNarrationPlayback
   audioUrl?: string
   durationSeconds?: number
+  wordEnds?: number[]
   text: string
   disclosure?: string
 }
-
-// Add owned narration assets here when available, for example:
-// { storyId: 1, voiceId: "demo-voice-warm", audioUrl: "/audio/demo/adventure-begins-warm.mp3" }
-export const DEMO_NARRATION_MANIFEST: DemoNarrationManifestEntry[] = []
 
 export const demoNarrationService = {
   async requestNarration(request: DemoNarrationRequest): Promise<DemoNarrationResult | null> {
@@ -45,9 +36,7 @@ export const demoNarrationService = {
 
     if (!story || !voice) return null
 
-    const asset = DEMO_NARRATION_MANIFEST.find(
-      (entry) => entry.storyId === request.storyId && entry.voiceId === request.voiceId,
-    )
+    const asset = findRecordedNarration(request.storyId, request.voiceId, request.language)
     const text = request.text || story.body
 
     if (asset) {
@@ -61,6 +50,7 @@ export const demoNarrationService = {
         playback: "audio",
         audioUrl: asset.audioUrl,
         durationSeconds: asset.durationSeconds,
+        wordEnds: asset.wordEnds,
         text,
       }
     }

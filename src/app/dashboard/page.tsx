@@ -41,7 +41,7 @@ const steps = [
   },
   {
     title: "Choose a voice",
-    description: "Choose a browser narrator or try adding a family voice.",
+    description: "Choose a narrator or try adding a family voice.",
     href: "/voices",
     icon: Mic,
   },

@@ -15,7 +15,7 @@ export function HomePageStructuredData() {
     featureList: [
       "Story discovery",
       "Selectable narration voices",
-      "Browser speech narration",
+      "Recorded narration in five languages",
       "Stored story translations",
       "Local demo progress",
     ],

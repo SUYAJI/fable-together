@@ -4,7 +4,7 @@ export const metadata = generatePageMetadata({
   title: "Voice Library",
   description: "Preview and choose narration voices for stories in Fable Together.",
   path: "/voices",
-  keywords: ["voices", "voice library", "story narration", "browser speech"],
+  keywords: ["voices", "voice library", "story narration", "recorded narration"],
 })
 
 export default function VoicesLayout({

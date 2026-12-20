@@ -28,6 +28,7 @@ import { filterCuratedVoices } from "@/lib/voice-filters"
 import { EnhancedAudioPlayer } from "@/components/enhanced-audio-player"
 import { cn } from "@/lib/utils"
 import { StoryPlayerModal, type PlayerStory, type PlayerNarration } from "@/components/story-player-modal"
+import { findRecordedNarration, findRecordedPreview } from "@/lib/services/demo/recorded-narration"
 import { createBrowserNarration, getBrowserNarrationUnavailableMessage, isBrowserNarrationAvailable } from "@/lib/browser-narration"
 import { isDemoMode } from "@/lib/app-mode"
 import { getDemoState, getDemoVoices, recordDemoAction, setDemoPreferredVoice, setDemoStoryLanguage } from "@/lib/services/demo/state"
@@ -470,6 +471,20 @@ export function StoryNarrationControls({
         'hi': `नमस्ते, यह ${voiceName} का पूर्वावलोकन है`,
       }
       const previewText = previewTexts[selectedLanguage] || previewTexts['en']
+      const recordedPreview = isDemoMode() ? findRecordedPreview(voiceId, selectedLanguage) : null
+      if (recordedPreview) {
+        const clip = new Audio(recordedPreview)
+        const finish = () => {
+          setPlayingPreviewId(null)
+          setPreviewAudio(null)
+        }
+        clip.onended = finish
+        clip.onerror = finish
+        await clip.play()
+        setPreviewAudio(clip)
+        recordDemoAction("voice_previewed")
+        return
+      }
       if (isDemoMode()) {
         const utterance = await createBrowserNarration(previewText, 1, voiceId, selectedLanguage)
         if (!utterance) {
@@ -674,14 +689,17 @@ export function StoryNarrationControls({
       if (isDemoMode()) {
         const selectedVoice = voices.find((voice) => voice.id === selectedVoiceId)
         if (!selectedVoice) throw new Error("The selected demo voice is unavailable")
+        const recorded = findRecordedNarration(storyId, selectedVoice.id, selectedLanguage)
         const result: PlayerNarration = {
-          playback: "browser-speech",
+          playback: recorded ? "audio" : "browser-speech",
+          audioUrl: recorded?.audioUrl,
+          wordEnds: recorded?.wordEnds,
           text: translatedText,
           voiceName: selectedVoice.name,
           voiceId: selectedVoice.id,
           language: selectedLanguage,
           speed: speed[0],
-          disclosure: "This demo uses browser speech. No audio or recording is sent or retained.",
+          disclosure: recorded ? undefined : "This voice plays with your browser's speech. No audio or recording is sent or retained.",
         }
         setNarration(result)
         setAudioUrl(null)
@@ -1082,11 +1100,11 @@ export function StoryNarrationControls({
                   onSave={handleSave}
                   isSaving={isSaving}
                 />
-              ) : narration?.playback === "browser-speech" ? (
+              ) : narration ? (
                 <div className="rounded-2xl border border-lantern/40 bg-lantern-soft p-4">
                   <p className="text-sm font-medium">Ready with {narration.voiceName}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {narration.disclosure || "Plays with your browser's built-in speech voice."}
+                    {narration.disclosure || (narration.playback === "audio" ? "Recorded narration. The text follows along as it plays." : "Plays with your browser's built-in speech voice.")}
                   </p>
                   <Button onClick={() => setIsPlayerOpen(true)} className="mt-3 w-full gap-2" variant="outline" aria-label="Open story player">
                     <Play className="h-4 w-4" aria-hidden="true" />

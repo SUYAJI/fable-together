@@ -49,7 +49,7 @@ let memoryState: DemoState | null = null
 
 const questDefinitions: Omit<DemoQuest, "progress" | "status" | "completed_at">[] = [
   { id: "story_opened", title: "Open a story", description: "Open any story from the library.", credits_reward: 10, progress_max: 1 },
-  { id: "voice_previewed", title: "Preview a voice", description: "Listen to a browser speech preview.", credits_reward: 10, progress_max: 1 },
+  { id: "voice_previewed", title: "Preview a voice", description: "Listen to a voice preview.", credits_reward: 10, progress_max: 1 },
   { id: "narration_created", title: "Create narration", description: "Listen to a story with your selected voice.", credits_reward: 20, progress_max: 1 },
   { id: "demo_voice_created", title: "Create Demo Voice", description: "Add a voice to the story library.", credits_reward: 20, progress_max: 1 },
 ]

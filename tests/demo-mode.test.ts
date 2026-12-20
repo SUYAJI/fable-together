@@ -6,7 +6,7 @@ import { loadBrowserVoices, selectBrowserVoice } from "../src/lib/browser-narrat
 import { demoClientServices } from "../src/lib/services/demo/client-services"
 import { DEMO_PROFILE, DEMO_USER } from "../src/lib/services/demo/fixtures"
 import { demoStoryRepository, getDemoStoryTranslation } from "../src/lib/services/demo/story-repository"
-import { DEMO_NARRATION_MANIFEST, demoNarrationService } from "../src/lib/services/demo/narration"
+import { demoNarrationService } from "../src/lib/services/demo/narration"
 import { demoVoiceRepository } from "../src/lib/services/demo/voice-repository"
 import { DEMO_STATE_KEY, createDemoVoice, deleteDemoVoice, getDemoCounts, getDemoState, getDemoVoices, recordDemoAction, resetDemoState, setDemoPreferredVoice } from "../src/lib/services/demo/state"
 
@@ -100,9 +100,7 @@ test("browser voice loading waits for the voiceschanged event", async () => {
   assert.deepEqual(await loading, [frenchVoice])
 })
 
-test("missing bundled narration resolves to the browser narration fallback", async () => {
-  assert.deepEqual(DEMO_NARRATION_MANIFEST, [])
-
+test("library narrators play recorded narration with word timings", async () => {
   const narration = await demoNarrationService.requestNarration({
     storyId: 1,
     voiceId: "demo-voice-warm",
@@ -110,9 +108,22 @@ test("missing bundled narration resolves to the browser narration fallback", asy
     speed: 1,
   })
 
+  assert.equal(narration?.playback, "audio")
+  assert.match(narration?.audioUrl ?? "", /^\/audio\/narration\/.+\.mp3$/)
+  assert.equal(narration?.wordEnds?.length, narration?.text.split(" ").length)
+  assert.equal(narration?.voiceName, "Warm Storyteller")
+})
+
+test("a language with no recording falls back to browser narration", async () => {
+  const narration = await demoNarrationService.requestNarration({
+    storyId: 1,
+    voiceId: "demo-voice-warm",
+    language: "de",
+    speed: 1,
+  })
+
   assert.equal(narration?.playback, "browser-speech")
   assert.equal(narration?.audioUrl, undefined)
-  assert.equal(narration?.voiceName, "Warm Storyteller")
 })
 
 test("demo narration needs no ElevenLabs environment variable", async () => {
@@ -127,7 +138,7 @@ test("demo narration needs no ElevenLabs environment variable", async () => {
       speed: 1,
     })
     assert.equal(narration?.success, true)
-    assert.equal(narration?.playback, "browser-speech")
+    assert.equal(narration?.playback, "audio")
   } finally {
     if (previous === undefined) delete process.env.ELEVENLABS_API_KEY
     else process.env.ELEVENLABS_API_KEY = previous

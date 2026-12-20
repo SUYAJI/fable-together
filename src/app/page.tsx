@@ -111,7 +111,7 @@ export default function HomePage() {
                 Empower your children through <em className="italic text-[var(--moon)]">storytelling.</em>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-                Pick an illustrated story, choose a browser narrator,
+                Pick an illustrated story, choose a narrator,
                 and listen together in English, Spanish, French, Chinese or Hindi.
               </p>
 
@@ -234,7 +234,7 @@ export default function HomePage() {
                   Add a family voice.
                 </h2>
                 <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                  See how a family member’s voice gets added to the library. In this version, narration uses your browser’s speech voices.
+                  See how a family member’s voice gets added to the library. In this version, a voice you add plays with your browser’s speech.
                 </p>
                 {demoMode && (
                   <Button asChild variant="outline" className="mt-6">
@@ -256,8 +256,8 @@ export default function HomePage() {
                 </div>
                 <div className="space-y-3 text-muted-foreground">
                   <p>
-                    The pages, flows, and components are the same as the full app. Here, narration uses your
-                    browser&apos;s speech voices, voice cloning walks through the steps without recording, and
+                    The pages, flows, and components are the same as the full app. Here, the six narrators are recorded
+                    ahead of time, voice cloning walks through the steps without recording, and
                     translations come with each story.
                   </p>
                   <p>Your account and activity stay in this browser.</p>

@@ -51,7 +51,7 @@ const faqs: FAQItem[] = [
     id: "stories",
     question: "How do I listen to a story?",
     answer:
-      "Open a story from the dashboard or Story Library, choose a voice and language, then select Narrate Story. Playback uses the speech voices available in your browser or operating system.",
+      "Open a story from the dashboard or Story Library, choose a voice and language, then select Narrate Story. The six library narrators are recorded ahead of time. A voice you add yourself plays with the speech voices in your browser.",
   },
   {
     id: "voices",

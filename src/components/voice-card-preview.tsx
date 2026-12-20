@@ -6,6 +6,7 @@ import { Play, Pause, Loader2 } from "lucide-react"
 import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES, getLanguageData, getLanguageFlag } from "@/lib/language-codes"
 import { AudioWaveform } from "@/components/audio-waveform"
 import { cn } from "@/lib/utils"
+import { findRecordedPreview } from "@/lib/services/demo/recorded-narration"
 import { createBrowserNarration, getBrowserNarrationUnavailableMessage } from "@/lib/browser-narration"
 import { isDemoMode } from "@/lib/app-mode"
 import { recordDemoAction } from "@/lib/services/demo/state"
@@ -98,6 +99,17 @@ export function VoiceCardPreview({
     setIsLoading(true)
     setPreviewMessage(null)
     try {
+      const recordedPreview = isDemoMode() ? findRecordedPreview(voiceId, selectedLanguage) : null
+      if (recordedPreview) {
+        const clip = new Audio(recordedPreview)
+        clip.onended = () => setIsPlaying(false)
+        clip.onerror = () => setIsPlaying(false)
+        await clip.play()
+        setAudio(clip)
+        setIsPlaying(true)
+        recordDemoAction("voice_previewed")
+        return
+      }
       if (isDemoMode()) {
         const utterance = await createBrowserNarration(getPreviewText(selectedLanguage, voiceName), 1, voiceId, selectedLanguage)
         if (!utterance) {

@@ -14,7 +14,7 @@ export const DEMO_QUEST_CARDS: SimpleQuest[] = [
   {
     id: "voice_previewed",
     title: "Preview a voice",
-    description: "Listen to a browser speech preview.",
+    description: "Listen to a voice preview.",
     icon: Headphones,
     route: "/voices",
     actionText: "Preview Voices",
