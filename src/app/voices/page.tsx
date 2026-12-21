@@ -1,5 +1,6 @@
 "use client"
 
+import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { DashboardTutorial } from "@/components/dashboard-tutorial"
 import { QuestGuidanceBar } from "@/components/quest-guidance-bar"
@@ -166,7 +167,7 @@ export default function VoicesPage() {
       deleteDemoVoice()
       setVoices(getDemoVoices())
       setDeletingVoiceId(null)
-      toast({ title: "Demo Voice deleted", description: "If it was selected, Mom is active again." })
+      toast({ title: "Demo Voice deleted", description: "If it was selected, Warm Storyteller is active again." })
       return
     }
     
@@ -250,6 +251,7 @@ export default function VoicesPage() {
 
   return (
     <div className="flex h-screen">
+      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

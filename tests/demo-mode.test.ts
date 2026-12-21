@@ -70,7 +70,7 @@ test("demo voice repository returns the same voices every time", async () => {
   assert.equal(voices.length, 6)
   assert.deepEqual(
     voices.map((voice) => voice.id),
-    ["demo-voice-wise", "demo-voice-gentle", "demo-voice-warm", "demo-voice-calm", "demo-voice-bright", "demo-voice-playful"],
+    ["demo-voice-warm", "demo-voice-gentle", "demo-voice-bright", "demo-voice-calm", "demo-voice-wise", "demo-voice-playful"],
   )
   assert.equal(voices.every((voice) => voice.languages.join(",") === "en,es,fr,zh,hi"), true)
 })
@@ -111,7 +111,7 @@ test("library narrators play recorded narration with word timings", async () => 
   assert.equal(narration?.playback, "audio")
   assert.match(narration?.audioUrl ?? "", /^\/audio\/narration\/.+\.mp3$/)
   assert.equal(narration?.wordEnds?.length, narration?.text.split(" ").length)
-  assert.equal(narration?.voiceName, "Mom")
+  assert.equal(narration?.voiceName, "Warm Storyteller")
 })
 
 test("a language with no recording falls back to browser narration", async () => {

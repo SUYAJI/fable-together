@@ -1,5 +1,6 @@
 "use client"
 
+import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { DashboardTutorial } from "@/components/dashboard-tutorial"
 import { DashboardContentWrapper } from "@/components/dashboard-content-wrapper"
@@ -11,6 +12,7 @@ export default function CloneVoicePage() {
 
   return (
     <div className="flex h-screen">
+      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

@@ -18,11 +18,11 @@ import { HomePageStructuredData } from "./page-metadata"
 const FEATURED_STORY_ID = 3
 
 const familyVoices = [
-  { name: "Grandma", avatar: "/grandma-avatar.jpg" },
-  { name: "Grandpa", avatar: "/grandpa-avatar.jpg" },
-  { name: "Mom", avatar: "/mom-avatar.jpg" },
-  { name: "Dad", avatar: "/dad-avatar.jpg" },
-  { name: "Aunt Jenni", avatar: "/aunt-jenni-avatar.jpg" },
+  { name: "Grandma", avatar: "/voices/grandma.jpg" },
+  { name: "Grandpa", avatar: "/voices/grandpa.jpg" },
+  { name: "Mom", avatar: "/voices/mom.jpg" },
+  { name: "Dad", avatar: "/voices/dad.jpg" },
+  { name: "Aunt Jenni", avatar: "/voices/aunt-jenni.jpg" },
 ]
 
 export default function HomePage() {

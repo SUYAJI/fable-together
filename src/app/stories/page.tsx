@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { DashboardContentWrapper } from "@/components/dashboard-content-wrapper"
 import { DashboardTutorial } from "@/components/dashboard-tutorial"
@@ -92,6 +93,7 @@ export default function StoriesPage() {
 
   return (
     <div className="flex h-screen">
+      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>

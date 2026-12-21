@@ -1,8 +1,8 @@
 /**
  * Application Header Component
  * 
- * Top bar for every signed-in page:
- * - Wordmark and page links (a menu button replaces the links on narrower screens)
+ * Main navigation header for the dashboard with:
+ * - Mobile sidebar trigger
  * - Global search functionality
  * - User profile avatar
  * - Credits display
@@ -19,12 +19,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SignOutButton } from "@/components/auth/sign-out-button"
-import { usePathname } from "next/navigation"
-import { MobileSidebarTrigger, navigation } from "@/components/app-sidebar"
-import { FableMark } from "@/components/fable-mark"
-import { PixelIcon } from "@/components/pixel-icon"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { MobileSidebarTrigger } from "@/components/app-sidebar"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { SearchAutocomplete } from "@/components/search-autocomplete"
 import { CreditsDisplay } from "@/components/credits-display"
@@ -69,7 +64,6 @@ const getInitials = (name: string | null | undefined) => {
  * @param propUser - Optional user profile data (if not provided, fetches from Supabase)
  */
 export function AppHeader({ user: propUser }: AppHeaderProps) {
-  const pathname = usePathname()
   const [user, setUser] = useState<UserProfile | null>(propUser || null)
 
   // Fetch user data if not provided as prop
@@ -111,45 +105,20 @@ export function AppHeader({ user: propUser }: AppHeaderProps) {
   }, [propUser])
   return (
     <header 
-      className="app-header sticky top-0 z-10 flex h-[4.5rem] items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-10"
+      className="app-header sticky top-0 z-10 flex h-16 items-center gap-1.5 sm:gap-2 md:gap-3 lg:gap-4 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8"
       role="banner"
       aria-label="Main navigation"
     >
+      {/* Mobile Menu Trigger */}
       <MobileSidebarTrigger />
-
-      <Link
-        href="/dashboard"
-        aria-label="Fable Together, home"
-        className="rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      >
-        <FableMark className="hidden sm:inline-flex" />
-        <FableMark compact className="sm:hidden" />
-      </Link>
-
-      <nav className="ml-4 hidden items-center gap-1 xl:flex" aria-label="Pages">
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={pathname === item.href ? "page" : undefined}
-            className={cn(
-              "pill h-9 font-bold text-base focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-              pathname === item.href ? "bg-primary text-primary-foreground" : "hover:bg-accent",
-            )}
-          >
-            {item.name}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="flex min-w-0 flex-1 items-center justify-end" role="search" aria-label="Search stories, voices, and projects">
-        <div className="w-full max-w-xs min-w-0 sm:min-w-36">
-          <SearchAutocomplete />
-        </div>
+      
+      {/* Search - Always visible, compact on mobile */}
+      <div className="flex-1 min-w-0 max-w-full flex items-center gap-2" role="search" aria-label="Search stories, voices, and projects">
+        <SearchAutocomplete />
       </div>
 
       {/* Actions */}
-      <nav className="flex flex-shrink-0 items-center gap-1 sm:gap-2 lg:gap-3" aria-label="User actions">
+      <nav className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 xl:gap-4 ml-auto flex-shrink-0" aria-label="User actions">
         {/* Credits Display - Always visible, icon-only on very small screens */}
         <div className="flex items-center">
           <CreditsDisplay />
@@ -157,9 +126,7 @@ export function AppHeader({ user: propUser }: AppHeaderProps) {
         
         {/* Notifications Dropdown */}
         <NotificationsDropdown />
-        <div className="hidden sm:block">
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
         {user?.display_name && (
           <Link 
             href="/profile" 
@@ -174,16 +141,9 @@ export function AppHeader({ user: propUser }: AppHeaderProps) {
             </Avatar>
           </Link>
         )}
-        <div className="hidden 2xl:block">
+        <div className="hidden sm:block">
           <SignOutButton />
         </div>
-        <Button asChild variant="action" className="h-10 gap-2 px-4 text-base font-bold sm:px-5">
-          <Link href="/stories">
-            <PixelIcon name="plus" />
-            <span className="hidden sm:inline">Make a card</span>
-            <span className="sr-only sm:hidden">Make a card</span>
-          </Link>
-        </Button>
       </nav>
     </header>
   )

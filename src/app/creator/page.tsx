@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { BookOpen, Headphones, Languages, Mic, Plus, Sparkles, X } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
+import { AppSidebar } from "@/components/app-sidebar"
 import { Card, CardContent } from "@/components/ui/card"
 
 interface FAQItem {
@@ -108,6 +109,7 @@ export default function FAQPage() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
+      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader />
         <main

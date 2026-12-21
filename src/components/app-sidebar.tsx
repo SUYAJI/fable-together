@@ -2,25 +2,25 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, BookOpen, Mic, Settings, Menu, AudioLines, Trophy, Share2, HelpCircle } from "lucide-react"
+import { Home, BookOpen, Mic, Settings, Menu, AudioLines, Trophy, Share2, HelpCircle, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { FableMark } from "@/components/fable-mark"
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip"
+import { useIsMobile } from "@/hooks/use-mobile"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { InviteFriendsModal } from "@/components/invite-friends-modal"
 import { Fragment, useEffect, useState } from "react"
 import { isDemoMode } from "@/lib/app-mode"
-import { getDemoCounts, subscribeDemoState } from "@/lib/services/demo/state"
+import { getDemoCounts, getDemoState, setDemoSidebarCollapsed, subscribeDemoState } from "@/lib/services/demo/state"
 
-// Shared by the top bar (wide screens) and the menu sheet (narrower screens).
-export const navigation = [
+const navigation = [
   { name: "Home", href: "/dashboard", icon: Home },
-  { name: "Stories", href: "/stories", icon: BookOpen },
-  { name: "Voices", href: "/voices", icon: Mic },
-  { name: "Clone a voice", href: "/voices/clone", icon: AudioLines },
+  { name: "Story Library", href: "/stories", icon: BookOpen },
+  { name: "Voice Library", href: "/voices", icon: Mic },
+  { name: "Clone a Voice", href: "/voices/clone", icon: AudioLines },
   { name: "Quests", href: "/quests", icon: Trophy },
   { name: "FAQ", href: "/creator", icon: HelpCircle },
   { name: "Settings", href: "/settings", icon: Settings },
@@ -153,8 +153,8 @@ function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean }) {
           {navigation.map((item) => {
             const isActive = pathname === item.href
             // Show count badge for Story Library and Voice Library
-            const showCount = item.name === "Stories" || item.name === "Voices"
-            const count = item.name === "Stories" ? storyCount : voiceCount
+            const showCount = item.name === "Story Library" || item.name === "Voice Library"
+            const count = item.name === "Story Library" ? storyCount : voiceCount
 
             const linkContent = (
               <Link
@@ -182,7 +182,7 @@ function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean }) {
                       <Badge 
                         variant="secondary" 
                         className="h-5 min-w-5 px-1.5 text-xs font-medium"
-                        aria-label={`${count} ${item.name === "Stories" ? "stories" : "voices"}`}
+                        aria-label={`${count} ${item.name === "Story Library" ? "stories" : "voices"}`}
                       >
                         {count}
                       </Badge>
@@ -226,7 +226,7 @@ function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean }) {
 
       {/* Theme Toggle for Mobile */}
       {!isCollapsed && (
-        <div className="border-t bg-muted/30 p-4 xl:hidden">
+        <div className="border-t bg-muted/30 p-4 lg:hidden">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Theme</span>
             <ThemeToggle />
@@ -307,12 +307,12 @@ function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean }) {
   )
 }
 
-// Menu button and sheet, shown where the top bar has no room for the links
+// Mobile Sidebar Trigger Component
 export function MobileSidebarTrigger() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Toggle mobile sidebar">
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
@@ -324,3 +324,67 @@ export function MobileSidebarTrigger() {
     </Sheet>
   )
 }
+
+// Main Sidebar Component
+export function AppSidebar() {
+  const isMobile = useIsMobile()
+  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [hasLoadedPreference, setHasLoadedPreference] = useState(false)
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if (isDemoMode()) setIsCollapsed(getDemoState().preferences.sidebarCollapsed)
+      else setIsCollapsed(localStorage.getItem('sidebar-collapsed') === 'true')
+      setHasLoadedPreference(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && hasLoadedPreference) {
+      if (isDemoMode()) setDemoSidebarCollapsed(isCollapsed)
+      else localStorage.setItem('sidebar-collapsed', String(isCollapsed))
+    }
+  }, [hasLoadedPreference, isCollapsed])
+
+  if (isMobile) {
+    return null // Mobile sidebar is handled by MobileSidebarTrigger
+  }
+
+  return (
+    <div className="relative h-screen overflow-visible">
+      {/* Sidebar with slide animation */}
+      <aside 
+        className={cn(
+          "flex h-screen flex-col border-r bg-sidebar transition-all duration-300 ease-in-out relative z-10",
+      isCollapsed ? "w-16" : "w-64"
+        )}
+        style={{
+          transform: isCollapsed ? 'translateX(calc(-100% + 4rem))' : 'translateX(0)',
+        }}
+      >
+      <SidebarContent isCollapsed={isCollapsed} />
+      
+        {/* Toggle Button - Standard Design */}
+      <div className={cn(
+          "absolute top-16 transition-all duration-300 ease-in-out z-20",
+          isCollapsed ? "right-0 translate-x-1/2" : "right-0 translate-x-1/2"
+      )}>
+        <Button
+          variant="outline"
+          size="icon"
+            className="h-8 w-8 rounded-full border-2 bg-card shadow-lg hover:bg-muted hover:shadow-xl transition-all"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+            {isCollapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <ChevronLeft className="h-4 w-4" />
+            )}
+        </Button>
+      </div>
+      </aside>
+    </div>
+  )
+}
+

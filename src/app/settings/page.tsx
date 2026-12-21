@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { SUPPORTED_LANGUAGES, getLanguageData, getLanguageFlag } from "@/lib/language-codes"
+import { AppSidebar } from "@/components/app-sidebar"
 import { AppHeader } from "@/components/app-header"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -297,6 +298,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex h-screen">
+        <AppSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader user={user} />
           <main id="main-content" className="flex-1 overflow-y-auto flex items-center justify-center" role="main" tabIndex={-1}>
@@ -310,6 +312,7 @@ export default function SettingsPage() {
   if (!user) {
     return (
       <div className="flex h-screen">
+        <AppSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
           <AppHeader />
           <main id="main-content" className="flex-1 overflow-y-auto flex items-center justify-center" role="main" tabIndex={-1}>
@@ -326,6 +329,7 @@ export default function SettingsPage() {
 
   return (
     <div className="flex h-screen">
+      <AppSidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <AppHeader user={user} />
         <main id="main-content" className="flex-1 overflow-y-auto bg-background" role="main" tabIndex={-1}>
