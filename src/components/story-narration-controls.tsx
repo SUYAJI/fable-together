@@ -31,7 +31,7 @@ import { StoryPlayerModal, type PlayerStory, type PlayerNarration } from "@/comp
 import { findRecordedNarration, findRecordedPreview } from "@/lib/services/demo/recorded-narration"
 import { createBrowserNarration, getBrowserNarrationUnavailableMessage, isBrowserNarrationAvailable } from "@/lib/browser-narration"
 import { isDemoMode } from "@/lib/app-mode"
-import { getDemoState, getDemoVoices, recordDemoAction, setDemoPreferredVoice, setDemoStoryLanguage } from "@/lib/services/demo/state"
+import { getDemoState, getDemoVoices, recordDemoAction, saveDemoNarration, setDemoPreferredVoice, setDemoStoryLanguage } from "@/lib/services/demo/state"
 import { getDemoStoryTranslation } from "@/lib/services/demo/story-repository"
 
 /**
@@ -699,6 +699,7 @@ export function StoryNarrationControls({
           voiceId: selectedVoice.id,
           language: selectedLanguage,
           speed: speed[0],
+          alreadySaved: saveDemoNarration(storyId, selectedVoice.id, selectedLanguage),
           disclosure: recorded ? undefined : "This voice plays with your browser's speech. No audio or recording is sent or retained.",
         }
         setNarration(result)
@@ -1030,12 +1031,18 @@ export function StoryNarrationControls({
                       aria-checked={isSelected}
                       aria-label={name}
                       className={cn(
-                        "rounded-full border px-3.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        `lang-${lang}`,
+                        "flex items-center gap-2 rounded-full border-2 py-1 pr-3.5 pl-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isSelected
-                          ? "border-lantern bg-lantern-soft font-medium text-foreground"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                          ? "border-forest bg-lang font-bold text-forest"
+                          : "border-border hover:border-foreground/40",
                       )}
                     >
+                      {/* Each language keeps one color, here and in the player */}
+                      <span
+                        aria-hidden="true"
+                        className={cn("h-3.5 w-3.5 rounded-full", isSelected ? "bg-forest" : "bg-lang")}
+                      />
                       <span lang={lang}>{langData?.nativeName || name}</span>
                     </button>
                   )
@@ -1104,7 +1111,12 @@ export function StoryNarrationControls({
                 <div className="rounded-2xl border border-lantern/40 bg-lantern-soft p-4">
                   <p className="text-sm font-medium">Ready with {narration.voiceName}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {narration.disclosure || (narration.playback === "audio" ? "Recorded narration. The text follows along as it plays." : "Plays with your browser's built-in speech voice.")}
+                    {narration.disclosure ||
+                      (narration.playback === "audio"
+                        ? narration.alreadySaved
+                          ? "Saved narration. It plays again without being generated a second time."
+                          : "New narration. It is saved now, so the next listen won't generate it again."
+                        : "Plays with your browser's built-in speech voice.")}
                   </p>
                   <Button onClick={() => setIsPlayerOpen(true)} className="mt-3 w-full gap-2" variant="outline" aria-label="Open story player">
                     <Play className="h-4 w-4" aria-hidden="true" />

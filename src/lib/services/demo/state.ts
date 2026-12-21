@@ -40,8 +40,10 @@ export interface DemoState {
   credits: { available: number; total: number }
   quests: DemoQuest[]
   createdVoice: DemoVoiceMetadata | null
+  // Narrations already made, as "storyId/voiceId/language". A saved one is not generated again.
+  savedNarrations: string[]
   notificationReadIds: string[]
-  preferences: { sidebarCollapsed: boolean; storyLanguage: string }
+  preferences: { sidebarCollapsed: boolean; storyLanguage: string; playerLayout: "read" | "listen" }
 }
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">
@@ -62,8 +64,9 @@ function defaults(): DemoState {
     credits: { available: DEMO_CREDITS.available, total: DEMO_CREDITS.total },
     quests: questDefinitions.map((quest) => ({ ...quest, progress: 0, status: "not_started", completed_at: null })),
     createdVoice: null,
+    savedNarrations: [],
     notificationReadIds: [],
-    preferences: { sidebarCollapsed: false, storyLanguage: "en" },
+    preferences: { sidebarCollapsed: false, storyLanguage: "en", playerLayout: "read" },
   }
 }
 
@@ -189,6 +192,24 @@ export function setDemoSidebarCollapsed(sidebarCollapsed: boolean) {
 export function setDemoStoryLanguage(storyLanguage: string) {
   const state = getDemoState()
   return saveDemoState({ ...state, preferences: { ...state.preferences, storyLanguage } })
+}
+
+export function setDemoPlayerLayout(playerLayout: "read" | "listen") {
+  const state = getDemoState()
+  return saveDemoState({ ...state, preferences: { ...state.preferences, playerLayout } })
+}
+
+/**
+ * Records a narration as saved and reports whether it already was.
+ * The full app stores each story, voice and language combination once and replays it,
+ * so a repeat listen costs nothing to generate.
+ */
+export function saveDemoNarration(storyId: number, voiceId: string, language: string) {
+  const state = getDemoState()
+  const key = `${storyId}/${voiceId}/${language}`
+  if (state.savedNarrations.includes(key)) return true
+  saveDemoState({ ...state, savedNarrations: [...state.savedNarrations, key] })
+  return false
 }
 
 export function getDemoCounts() {

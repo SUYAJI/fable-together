@@ -219,6 +219,19 @@
   .lang-zh { --lang: var(--lang-zh); }
   .lang-hi { --lang: var(--lang-hi); }
 
+  /* Controls placed on the fixed green player surface, in either theme */
+  .on-forest {
+    --primary: var(--action);
+    --primary-foreground: var(--action-foreground);
+    --muted: #2f5c48;
+    --muted-foreground: #cfe0d5;
+    --accent: #2f5c48;
+    --accent-foreground: var(--cream);
+    --foreground: var(--cream);
+    background: var(--forest);
+    color: var(--cream);
+  }
+
   /* Squircle frame for covers and portraits */
   .squircle {
     aspect-ratio: 1;

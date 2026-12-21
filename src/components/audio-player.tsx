@@ -160,9 +160,8 @@ export function AudioPlayer({
     <div className={cn("flex items-center gap-4 p-4 bg-muted/30 rounded-xl", className)}>
       <Button
         size="icon"
-        variant="ghost"
         onClick={togglePlayPause}
-        className="h-12 w-12 rounded-full bg-primary hover:bg-primary/90"
+        className="h-12 w-12 rounded-full"
         aria-label={isPlaying ? "Pause audio" : "Play audio"}
       >
         {isPlaying ? (
